@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shashank Bhatotia · Resume</title>
+<meta name="description" content="Resume. Full-stack product engineer, Ruby on Rails and React Native. Nearly seven years building production software end to end. React Native (Meta) contributor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Single column, real text, standard section headings.
+     ATS parsers choke on multi-column layouts and text-in-images: neither is used here. */
+  :root {
+    --ink:#16181d; --ink-soft:#3a3d45; --ink-faint:#63676f;
+    --paper:#ffffff; --line:#d8d4cb; --accent:#1b5e57;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:var(--paper); color:var(--ink);
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:10.2pt; line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet { max-width:7.5in; margin:0 auto; padding:0.55in 0.1in; }
+
+  h1 { font-family:'Newsreader',Georgia,serif; font-weight:400; font-size:25pt;
+       letter-spacing:-0.02em; line-height:1.05; margin-bottom:3pt; }
+  .role { font-size:10.5pt; color:var(--accent); font-weight:500; margin-bottom:5pt; }
+  .contact { font-size:9pt; color:var(--ink-soft); line-height:1.6; }
+  .contact a { color:var(--ink-soft); text-decoration:none; }
+
+  h2 { font-family:'Inter',sans-serif; font-size:8.6pt; font-weight:600;
+       letter-spacing:0.12em; text-transform:uppercase; color:var(--ink);
+       border-bottom:1px solid var(--line); padding-bottom:3pt;
+       margin:12pt 0 7pt; }
+
+  .summary { color:var(--ink-soft); }
+
+  .job { margin-bottom:8pt; }
+  .job-head { display:flex; justify-content:space-between; align-items:baseline; gap:12pt; }
+  .job-title { font-size:11pt; font-weight:600; }
+  .job-meta { font-size:9pt; color:var(--ink-faint); white-space:nowrap; }
+  .job-sub { font-size:9.6pt; color:var(--accent); font-weight:500; margin:5pt 0 3pt; }
+
+  ul { list-style:none; }
+  li { position:relative; padding-left:11pt; margin-bottom:3pt; color:var(--ink-soft); }
+  li::before { content:"·"; position:absolute; left:2pt; color:var(--ink-faint); font-weight:600; }
+
+  .skills div { margin-bottom:4pt; color:var(--ink-soft); }
+  .skills b { color:var(--ink); font-weight:600; }
+
+  a.ref { color:var(--accent); text-decoration:none; }
+
+  @page { size:letter; margin:0.35in; }
+  @media print {
+    body { font-size:10pt; }
+    .sheet { padding:0; max-width:none; }
+    a { color:inherit; }
+    /* Tightened so the whole thing stays on one page. It fits with almost no room
+       to spare, so re-render and re-count pages after adding any content. */
+    h2 { margin:9pt 0 5pt; }
+    .job { margin-bottom:5pt; }
+    li { margin-bottom:2pt; }
+    .job-sub { margin:4pt 0 2pt; }
+    .skills div { margin-bottom:3pt; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <h1>Shashank Bhatotia</h1>
+    <div class="role">Full-Stack Product Engineer · Ruby on Rails + React Native</div>
+    <div class="contact">
+      Gurugram, India · Remote · <a href="mailto:shashankbhatotia@gmail.com">shashankbhatotia@gmail.com</a><br />
+      <a href="https://shashank-bhatotia.github.io">shashank-bhatotia.github.io</a> ·
+      <a href="https://github.com/shashank-bhatotia">github.com/shashank-bhatotia</a> ·
+      <a href="https://www.linkedin.com/in/shashank-bhatotia">linkedin.com/in/shashank-bhatotia</a>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <p class="summary">
+    Nearly seven years building and owning production software end to end. Rails on the
+    backend, React Native on mobile. Currently Aligned Showings, the scheduling and
+    messaging platform behind a US network of listing services, used by more than
+    150,000 real-estate agents. A
+    regulated workflow where the rules change often and getting it wrong is expensive.
+    React Native contributor: my fix for a long-standing Android crash ships in 0.87.
+  </p>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><b>Languages</b> · Ruby, JavaScript</div>
+    <div><b>Backend</b> · Ruby on Rails, PostgreSQL, PostGIS, Sidekiq, Redis, OpenSearch, REST APIs, OAuth2, AWS S3</div>
+    <div><b>Mobile</b> · React Native (iOS and Android), Redux, React Navigation, Mapbox, push notifications (FCM / APNS)</div>
+    <div><b>Integrations</b> · RETS (MLS data), Twilio, PubNub</div>
+  </div>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">Full-Stack Product Engineer · BigBinary</span>
+      <span class="job-meta">Oct 2019 - Present · Remote</span>
+    </div>
+
+    <div class="job-sub">Aligned Showings · client product for MLS Aligned</div>
+    <ul>
+      <li>Own the full stack of the scheduling and messaging platform used across a US network of listing services by more than 150,000 real-estate agents.</li>
+      <li>Rails backend and React Native mobile app, both sides: API design, background processing, search, and the iOS and Android clients.</li>
+      <li>PostgreSQL with PostGIS for geospatial data, Sidekiq and Redis for background work, OpenSearch for search, OAuth2 via Doorkeeper for API access.</li>
+      <li>Use AI tools every day (Claude Code, Codex, Cursor), mostly to get through the boring parts faster. Nothing ships until I have reproduced and verified it.</li>
+    </ul>
+
+    <div class="job-sub">Neeto · BigBinary's SaaS suite</div>
+    <ul>
+      <li>Own React Native apps in the suite end to end: user feedback, specs, implementation, debugging, code review, and the App Store and Play Store releases.</li>
+      <li>Help maintain the open-source component libraries, neeto-ui on web and neeto-ui-rn on mobile. neeto-ui-rn is the UI layer under six shipped iOS apps, among them NeetoCal, NeetoDesk and NeetoInvoice.</li>
+    </ul>
+  </div>
+
+  <h2>Open Source</h2>
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">React Native (Meta) · contributor</span>
+      <span class="job-meta">2026</span>
+    </div>
+    <ul>
+      <li>Fixed a long-standing Android crash in React Native's animation system. A mapped prop node could be removed while a screen was closing, so a queued update hit a missing node and threw.</li>
+      <li>Diagnosed it as a teardown race, then matched the guard the method already used for missing views and the behavior iOS already had.</li>
+      <li>Turned a timing-dependent crash into a deterministic regression test, so the fix cannot be reverted silently.</li>
+      <li>Ships in React Native 0.87 via <a class="ref" href="https://github.com/react/react-native/pull/57298">#57298</a>, closing <a class="ref" href="https://github.com/react/react-native/issues/37267">#37267</a>, open since 2023. Reviewed and imported by Meta.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <span class="job-title">react-native-app-auth · contributor</span>
+      <span class="job-meta">2026</span>
+    </div>
+    <ul>
+      <li>Traced a broken iOS SSO login to a type boundary: a JavaScript <code>state: null</code> reaches Objective-C as <code>NSNull</code>, which is truthy, so the library sent a state the identity provider never expected.</li>
+      <li>Open PR <a class="ref" href="https://github.com/FormidableLabs/react-native-app-auth/pull/1125">#1125</a>.</li>
+    </ul>
+  </div>
+
+</div>
+<script src="/analytics.js"></script>
+</body>
+</html>

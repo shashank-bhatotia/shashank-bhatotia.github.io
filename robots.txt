@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shashank-bhatotia.github.io/sitemap.xml

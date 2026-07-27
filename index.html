@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shashank Bhatotia · Full-stack product engineer</title>
+<meta name="description" content="Full-stack product engineer, Rails and React Native. I build Aligned Showings, used by more than 150,000 US real-estate agents. My React Native fix ships in 0.87." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Shashank Bhatotia · Full-stack product engineer" />
+<meta property="og:description" content="I build production software that has to be right. Rails and React Native. My React Native fix ships in 0.87." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://shashank-bhatotia.github.io/" />
+<meta property="og:image" content="https://shashank-bhatotia.github.io/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://shashank-bhatotia.github.io/og-card.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #16181d;
+    --ink-soft: #3a3d45;
+    --ink-faint: #6b6f78;
+    --paper: #f6f4ef;
+    --paper-raised: #fdfcfa;
+    --line: #dcd8cf;
+    --line-strong: #c4bfb3;
+    --accent: #1b5e57;      /* deep teal, the "correct" green. not a template terracotta */
+    --accent-soft: #e4ece9;
+    --flag: #a23b2d;        /* used only for the "before/crash" state */
+    --add: #1b5e57;
+    --del: #a23b2d;
+    --radius: 3px;
+    --maxw: 940px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* focus */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- top bar ---------- */
+  header.nav {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(6px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 15px 28px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+  }
+  .nav-name { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: var(--ink); }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { font-size: 13.5px; color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 620px) { .nav-links { gap: 15px; } .nav-links a.opt { display: none; } }
+  @media (max-width: 400px) {
+    .nav-inner { padding: 15px 20px; gap: 10px; }
+    .nav-name { font-size: 12.5px; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 12.5px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 82px 0 30px; }
+  .hero .eyebrow { margin-bottom: 22px; }
+  .hero h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(33px, 6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 26px;
+    color: var(--ink);
+    max-width: 18ch;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .lede {
+    font-size: 19px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 30px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 8px; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-faint);
+  }
+  .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+  .hero-cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 500;
+    padding: 10px 17px; border-radius: var(--radius);
+    border: 1px solid var(--line-strong); color: var(--ink);
+    background: var(--paper-raised); transition: border-color .15s, background .15s, transform .1s;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #164b45; color: #fff; }
+
+  /* ---------- section frame ---------- */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+  .sec-head .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; }
+  .sec-head h2 {
+    font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px;
+    letter-spacing: -0.01em; margin: 0; color: var(--ink);
+  }
+
+  /* ---------- the artifact (PR hero card) ---------- */
+  .also { margin: 18px 2px 0; font-size: 15px; line-height: 1.65; color: var(--ink-faint); }
+  .also .mono { font-size: .92em; color: var(--ink-soft); }
+  .artifact {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 14px 34px -22px rgba(20,24,30,0.28);
+  }
+  .artifact-top {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 13px 18px; border-bottom: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-faint);
+    background: color-mix(in srgb, var(--paper) 55%, var(--paper-raised));
+  }
+  .repo-path { color: var(--ink-soft); }
+  .repo-path b { color: var(--ink); font-weight: 600; }
+  .badge-landed {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.03em;
+  }
+  .badge-landed::before { content:""; width:7px; height:7px; border-radius:50%; background:#fff; opacity:.9; }
+  .artifact-body { padding: 22px 20px 6px; }
+  .artifact-body h3 {
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16.5px;
+    margin: 0 0 4px; color: var(--ink); line-height: 1.35;
+  }
+  .artifact-body .pr-id { color: var(--ink-faint); font-weight: 400; }
+  .artifact-body p { color: var(--ink-soft); font-size: 15px; margin: 12px 0 18px; max-width: 64ch; }
+
+  .diff {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.75;
+    border: 1px solid var(--line); border-radius: 4px; overflow-x: auto;
+    background: #fbfaf7; margin: 0 0 20px;
+  }
+  .diff div { padding: 0 14px; white-space: pre; }
+  .diff .del { background: color-mix(in srgb, var(--del) 9%, transparent); color: #7c2c21; }
+  .diff .add { background: color-mix(in srgb, var(--add) 11%, transparent); color: #12463f; }
+  .diff .ctx { color: var(--ink-faint); }
+  .diff .hunk { color: var(--ink-faint); background: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .artifact-foot {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    padding: 12px 20px 18px; border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint);
+  }
+  .artifact-foot .k { color: var(--ink-soft); }
+  /* On a phone the diff scrolls sideways and silently hides the ends of lines.
+     Wrap instead, with a hanging indent so continuations stay readable. */
+  @media (max-width: 620px) {
+    .diff { font-size: 11.5px; }
+    .diff div { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 26px; text-indent: -12px; }
+    .artifact-body { padding: 20px 14px 6px; }
+    .artifact-foot { padding: 12px 14px 18px; }
+  }
+
+  /* ---------- work streams ---------- */
+  .streams { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .streams { grid-template-columns: 1fr; } }
+  .stream {
+    background: var(--paper-raised); border: 1px solid var(--line);
+    border-radius: 5px; padding: 24px 22px;
+  }
+  .stream .tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: block;
+  }
+  .stream h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; margin: 0 0 10px; color: var(--ink); }
+  .stream p { font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; }
+  .stream ul { margin: 0; padding: 0; list-style: none; }
+  .stream li { font-size: 14px; color: var(--ink-soft); padding-left: 13px; position: relative; margin-bottom: 7px; line-height: 1.5; }
+  .stream li::before { content: "·"; position: absolute; left: 0; color: var(--ink-faint); font-weight: 600; }
+
+  /* ---------- approach ---------- */
+  .approach { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--paper-raised); }
+  @media (max-width: 720px) { .approach { grid-template-columns: 1fr; } }
+  .approach .cell { padding: 24px 22px; border-right: 1px solid var(--line); }
+  .approach .cell:last-child { border-right: none; }
+  @media (max-width: 720px) { .approach .cell { border-right: none; border-bottom: 1px solid var(--line); } .approach .cell:last-child { border-bottom: none; } }
+  .approach .cell .n { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); }
+  .approach .cell h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; margin: 10px 0 8px; }
+  .approach .cell p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+
+  /* ---------- stack strip ---------- */
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12.5px;
+    padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 20px;
+    color: var(--ink-soft); background: var(--paper-raised);
+  }
+  .chip.key { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- writing ---------- */
+  .posts { display: flex; flex-direction: column; }
+  .post {
+    display: flex; gap: 20px; align-items: baseline;
+    padding: 20px 4px; border-bottom: 1px solid var(--line);
+    transition: padding-left .15s;
+  }
+  .post:hover { padding-left: 10px; }
+  .post:last-child { border-bottom: none; }
+  .post .date { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint); white-space: nowrap; min-width: 92px; }
+  .post .pbody h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 19px; margin: 0 0 5px; color: var(--ink); }
+  .post .pbody p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+  .post.soon { opacity: 0.62; }
+  .post.soon .date { color: var(--line-strong); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 44px 0 60px; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end; }
+  .foot-lead { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 400; color: var(--ink); max-width: 30ch; line-height: 1.35; }
+  .foot-links { display: flex; flex-direction: column; gap: 9px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; }
+  .foot-links a { color: var(--ink-soft); }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-note { margin-top: 34px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-faint); }
+  .nojs { color: var(--ink-faint); }
+  /* .mailto is hidden until JS assembles the address, so a scraper reading the
+     raw HTML finds no link to follow and no address to lift. */
+  .mailto { display: none; }
+  .mailto.ready { display: block; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="nav-name">shashank bhatotia</span>
+    <nav class="nav-links">
+      <a href="#work">work</a>
+      <a href="#approach" class="opt">approach</a>
+      <a href="#writing">writing</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">Full-stack product engineer · Rails + React Native</div>
+    <h1>I build production software that has to be <em>right</em>.</h1>
+    <p class="lede">
+      For nearly seven years I've built and owned production systems end to end.
+      Right now that's Aligned Showings, the scheduling and messaging platform
+      behind a US network of listing services, used by more than 150,000 agents.
+    </p>
+    <div class="hero-meta">
+      <span>Gurugram, India</span>
+      <span class="dot"></span>
+      <span>Remote</span>
+      <span class="dot"></span>
+      <span>React Native contributor, shipped in 0.87</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn" href="shashank-bhatotia-resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-pdf-hero">Resume</a>
+      <a class="btn" href="https://github.com/shashank-bhatotia" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- WORK / THE ARTIFACT -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>My fix ships in React Native 0.87</h2>
+    </div>
+
+    <div class="artifact reveal">
+      <div class="artifact-top">
+        <span class="repo-path"><b>react</b>/react-native</span>
+        <span>·</span>
+        <span>pull/57298</span>
+        <span class="badge-landed">Shipped in 0.87</span>
+      </div>
+      <div class="artifact-body">
+        <h3>Skip a dropped node in <span class="mono">PropsAnimatedNode.updateView</span> instead of crashing <span class="pr-id">· I wrote it, Meta shipped it</span></h3>
+        <p>
+          An animation could crash the app on Android while a screen was closing.
+          If you navigated away mid-animation, a node could get removed while an
+          update for it was still running. On the next frame the code went looking
+          for that node and threw. My fix checks first and skips the node if it's
+          gone. The same method already did this when the view was missing, and
+          iOS had handled it that way for years.
+        </p>
+        <div class="diff" aria-label="simplified diff of the fix">
+<div class="hunk">@@ PropsAnimatedNode.updateView() @@</div>
+<div class="ctx">  for ((key, value) in propNodeMapping) {</div>
+<div class="ctx">    val node = nativeAnimatedNodesManager.getNodeById(value)</div>
+<div class="del">-   requireNotNull(node) { "Mapped property node does not exist" }</div>
+<div class="add">+   // The mapped node can be dropped mid-teardown (e.g. component unmounts during</div>
+<div class="add">+   // navigation) while this prop update is still in flight. Skip it instead of</div>
+<div class="add">+   // throwing, mirroring the connectedViewTag == -1 guard.</div>
+<div class="add">+   if (node == null) {</div>
+<div class="add">+     continue</div>
+<div class="add">+   }</div>
+<div class="ctx">    // ...apply the animated prop value</div>
+<div class="ctx">  }</div>
+        </div>
+      </div>
+      <div class="artifact-foot">
+        <span><span class="k">closes</span> issue #37267 (open since 2023)</span>
+        <span><span class="k">shipped with</span> a regression test</span>
+        <span><span class="k">reviewed &amp; imported by</span> Meta</span>
+        <a href="https://github.com/react/react-native/commit/53369ed3216d973b52fd825001a53434137da4a6" target="_blank" rel="noopener" data-goatcounter-click="out-rn-commit">read the commit →</a>
+      </div>
+    </div>
+
+    <p class="also reveal">
+      Also upstream, in <span class="mono">react-native-app-auth</span>: a broken iOS
+      SSO login traced back to a JavaScript <span class="mono">state: null</span>
+      arriving in Objective-C as <span class="mono">NSNull</span>, where it reads as
+      truthy. <a href="https://github.com/FormidableLabs/react-native-app-auth/pull/1125" target="_blank" rel="noopener">PR #1125</a>, open.
+    </p>
+  </section>
+
+  <!-- CURRENT WORK -->
+  <section id="current">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>What I build now</h2>
+    </div>
+    <div class="streams">
+      <div class="stream reveal">
+        <span class="tag">Current focus · client product</span>
+        <h3>A platform at real-estate scale</h3>
+        <p>
+          At BigBinary I work end to end on
+          <a href="https://www.alignedshowings.net" target="_blank" rel="noopener">Aligned Showings</a>,
+          the scheduling and messaging platform MLS Aligned puts in front of its
+          agents. Rails and React Native. The rules change constantly and the
+          system still has to be right, so I spend as much time on the workflow as
+          on the code.
+        </p>
+        <ul>
+          <li>Used across a US network of listing services</li>
+          <li>More than 150,000 real-estate agents</li>
+          <li>A regulated workflow with real money behind it</li>
+        </ul>
+      </div>
+      <div class="stream reveal">
+        <span class="tag">Neeto · BigBinary's SaaS suite</span>
+        <h3>Apps I take all the way out the door</h3>
+        <p>
+          Neeto is BigBinary's own set of SaaS products. I own React Native apps
+          in it end to end, from the user feedback that starts a change to the
+          build that lands on the App Store. I also help maintain the component
+          libraries the rest of the suite is built on.
+        </p>
+        <ul>
+          <li>Specs, code, debugging and code review</li>
+          <li>App Store and Play Store releases</li>
+          <li>neeto-ui-rn is the UI layer under six shipped iOS apps</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>How I work</h2>
+    </div>
+    <div class="approach">
+      <div class="cell reveal">
+        <h3>Learn the business first</h3>
+        <p>The code is rarely the hard part. The hard part is knowing what "correct" means in a workflow you didn't grow up in. So I go learn it, and then I write.</p>
+      </div>
+      <div class="cell reveal">
+        <h3>Keep the contracts honest</h3>
+        <p>The backend and the app drift apart the second you stop watching them. I keep the contract between them explicit, so the system survives the next change.</p>
+      </div>
+      <div class="cell reveal">
+        <h3>Verify before it ships</h3>
+        <p>I use AI tools every day, mostly to get through the boring parts faster. Nothing ships until I have reproduced and verified it.</p>
+      </div>
+    </div>
+    <div style="margin-top:26px;">
+      <div class="stack">
+        <span class="chip key">Ruby on Rails</span>
+        <span class="chip key">React Native</span>
+        <span class="chip">Ruby</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">iOS</span>
+        <span class="chip">Android</span>
+        <span class="chip">Redux</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">PostGIS</span>
+        <span class="chip">Sidekiq</span>
+        <span class="chip">Redis</span>
+        <span class="chip">OpenSearch</span>
+        <span class="chip">AWS S3</span>
+        <span class="chip">OAuth2</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">Mapbox</span>
+        <span class="chip">RETS (MLS data)</span>
+        <span class="chip">Twilio</span>
+        <span class="chip">PubNub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>Writing</h2>
+    </div>
+    <div class="posts">
+      <a class="post reveal" href="posts/teardown-race.html">
+        <span class="date">July 2026</span>
+        <span class="pbody">
+          <h3>The crash that only happened while you were leaving</h3>
+          <p>A race condition in React Native's animation code, and how the fix shipped in React Native 0.87.</p>
+        </span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-lead">Open to senior full-stack roles, Rails and React Native. Most interested in teams putting AI in front of real users, where being wrong has a cost.</div>
+      <div class="foot-links">
+        <a href="shashank-bhatotia-resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-pdf-footer">resume (pdf) →</a>
+        <a class="mailto" href="#contact" data-goatcounter-click="email">email →</a>
+        <noscript><span class="nojs">Email is on my GitHub profile below.</span></noscript>
+        <a href="https://github.com/shashank-bhatotia" target="_blank" rel="noopener">github.com/shashank-bhatotia →</a>
+        <a href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener" data-goatcounter-click="out-linkedin">linkedin.com/in/shashank-bhatotia →</a>
+        <a href="https://peerlist.io/shxshxnk" target="_blank" rel="noopener" data-goatcounter-click="out-peerlist">peerlist.io/shxshxnk →</a>
+      </div>
+    </div>
+    <div class="foot-note">Built and maintained by Shashank Bhatotia · Rails + React Native · Gurugram, India</div>
+  </div>
+</footer>
+
+<script>
+  // The address is stored as character codes and assembled at runtime, so the
+  // served HTML contains no "@", no mailto:, and nothing a regex harvester can
+  // lift. Defeats the cheap scrapers, which is most of them.
+  (function () {
+    var el = document.querySelector('.mailto');
+    if (!el) return;
+    var addr = [115,104,97,115,104,97,110,107,98,104,97,116,111,116,105,97,64,
+                103,109,97,105,108,46,99,111,109]
+      .map(function (c) { return String.fromCharCode(c); }).join('');
+    el.href = 'mailto:' + addr;
+    el.textContent = addr + ' →';
+    el.classList.add('ready');
+  })();
+
+  // scroll reveal (respects reduced-motion via CSS override)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script src="/analytics.js"></script>
+</body>
+</html>
