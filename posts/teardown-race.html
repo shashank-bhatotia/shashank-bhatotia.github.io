@@ -4,9 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The crash that only happened while you were leaving · Shashank Bhatotia</title>
-<meta name="description" content="A race condition in React Native's animation code, why it only fired while you were leaving, and how the fix shipped in React Native 0.87." />
+<meta name="description" content="A race condition in React Native's Android animation code, and the six-line fix that went into 0.87." />
+<link rel="canonical" href="https://shashank-bhatotia.github.io/posts/teardown-race.html" />
 <meta property="og:title" content="The crash that only happened while you were leaving" />
-<meta property="og:description" content="A race condition in React Native's animation code, and how the fix shipped in React Native 0.87." />
+<meta property="og:description" content="A race condition in React Native's Android animation code, and the six-line fix that went into 0.87." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://shashank-bhatotia.github.io/posts/teardown-race.html" />
 <meta property="og:image" content="https://shashank-bhatotia.github.io/og-card.png" />
@@ -14,85 +15,39 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://shashank-bhatotia.github.io/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="text/markdown" href="/posts/teardown-race.md" />
+<script>
+  // Runs before first paint, so a saved theme does not flash.
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,400i;6..72,500i&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --ink:#16181d; --ink-soft:#3a3d45; --ink-faint:#6b6f78;
-    --paper:#f6f4ef; --paper-raised:#fdfcfa; --line:#dcd8cf; --line-strong:#c4bfb3;
-    --accent:#1b5e57; --del:#a23b2d; --add:#1b5e57;
-  }
-  *{box-sizing:border-box;}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:680px;margin:0 auto;padding:0 28px;}
-  a{color:var(--accent);text-decoration:none;} a:hover{text-decoration:underline;text-underline-offset:3px;}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
-  .mono{font-family:'IBM Plex Mono',monospace;}
-
-  header.nav{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10;}
-  .nav-inner{max-width:680px;margin:0 auto;padding:15px 28px;display:flex;justify-content:space-between;align-items:baseline;}
-  .nav-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;}
-  .nav-inner a.back{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--ink-soft);}
-
-  article{padding:64px 0 40px;}
-  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:20px;}
-  h1{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(30px,5.5vw,44px);line-height:1.12;letter-spacing:-.015em;margin:0 0 18px;}
-  .meta{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-faint);margin-bottom:40px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong);}
-
-  article p{color:var(--ink-soft);margin:0 0 22px;}
-  article h2{font-family:'Newsreader',serif;font-weight:500;font-size:25px;letter-spacing:-.01em;margin:44px 0 16px;color:var(--ink);}
-  article strong{color:var(--ink);font-weight:600;}
-  article em{font-style:italic;}
-  .lede{font-size:20px;color:var(--ink)!important;line-height:1.6;}
-
-  pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;background:#fbfaf7;border:1px solid var(--line);border-radius:4px;padding:16px 18px;overflow-x:auto;margin:0 0 24px;color:var(--ink-soft);}
-  code.inline{font-family:'IBM Plex Mono',monospace;font-size:.86em;background:color-mix(in srgb,var(--accent) 8%,transparent);color:#12463f;padding:1px 6px;border-radius:3px;}
-  .diff{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.75;border:1px solid var(--line);border-radius:4px;overflow-x:auto;background:#fbfaf7;margin:0 0 24px;}
-  .diff div{padding:0 16px;white-space:pre;}
-  .diff .del{background:color-mix(in srgb,var(--del) 9%,transparent);color:#7c2c21;}
-  .diff .add{background:color-mix(in srgb,var(--add) 11%,transparent);color:#12463f;}
-  .diff .ctx{color:var(--ink-faint);}
-  .diff .hunk{color:var(--ink-faint);background:color-mix(in srgb,var(--paper) 60%,transparent);}
-
-  blockquote{margin:0 0 24px;padding:4px 0 4px 20px;border-left:2px solid var(--accent);font-family:'Newsreader',serif;font-style:italic;font-size:20px;color:var(--ink);}
-
-  .endcap{border-top:1px solid var(--line);margin-top:48px;padding-top:26px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--ink-faint);}
-  .endcap a{color:var(--accent);}
-  footer{border-top:1px solid var(--line);padding:32px 0 60px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-faint);}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
 </head>
 <body>
-
-<header class="nav">
-  <div class="nav-inner">
-    <span class="nav-name">shashank bhatotia</span>
-    <a class="back" href="../index.html">← index</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__bar">
+    <a class="brand" href="/">Shashank Bhatotia</a>
+    <nav class="nav" aria-label="Primary"><a href="/work.html">Work</a><a href="/#writing">Writing</a><a href="/shashank-bhatotia-resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-pdf-nav">Resume</a><a href="/#contact">Contact</a></nav>
+    <div class="tools"><div class="seg" role="group" aria-label="View this page as"><button type="button" data-view="human" aria-pressed="true">Human</button><button type="button" data-view="agent" aria-pressed="false">Agent</button></div><button type="button" class="theme" aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
   </div>
 </header>
-
-<div class="wrap">
-<article>
-  <div class="eyebrow">Debugging · React Native · Android</div>
-  <h1>The crash that only happened while you were leaving</h1>
-  <div class="meta">
-    <span>July 2026</span><span class="dot"></span>
-    <span>6 min read</span><span class="dot"></span>
-    <span>shipped in React Native 0.87</span><span class="dot"></span>
-    <span>react/react-native#57298</span>
-  </div>
-
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap">
+  <h1 class="h-page">The crash that only happened while you were leaving</h1>
+  <p class="job__meta">July 2026, 3 min read. The fix shipped in React Native 0.87.</p>
+</div></div>
+<div class="wrap"><article class="prose">
   <p class="lede">
-    The best bugs only show up when nobody's looking. This one crashed the app the
-    moment a user left the screen, right after they'd stopped caring about it.
+    This crash waited until you left the screen. Its GitHub issue was opened in May 2023 and has 146 comments.
   </p>
 
   <p>
-    It came in as a crash report that was easy to wave off. An
-    <span class="mono">IllegalArgumentException</span> deep inside React Native's
-    animation code, on Android, with a message that almost sounds bored:
+    It reached me as a crash report: an <span class="mono">IllegalArgumentException</span> deep inside React Native's animation code, on Android.
   </p>
 
   <pre>java.lang.IllegalArgumentException: Mapped property node does not exist
@@ -101,11 +56,7 @@
   at com.facebook.react.animated.NativeAnimatedNodesManager.runUpdates(NativeAnimatedNodesManager.java)</pre>
 
   <p>
-    It didn't reproduce on demand. It showed up in the wild, on some devices,
-    some of the time, usually during screen changes. Real users kept hitting it
-    and I couldn't trigger it once on my own machine. That pattern almost always
-    means a <strong>race condition</strong>. Races are where "it works on my
-    machine" goes to die.
+    It showed up on some devices, some of the time, usually during screen changes. Real users kept hitting it, and I couldn't trigger it on demand. That pattern almost always means a <strong>race condition</strong>.
   </p>
 
   <h2>What was actually happening</h2>
@@ -121,16 +72,7 @@
 requireNotNull(node) { "Mapped property node does not exist" }</pre>
 
   <p>
-    <span class="mono">requireNotNull</span> is a promise. It says: <em>this is
-    never null, and if it is, something is badly broken, so crash.</em> Here it
-    <em>could</em> be null, for a completely ordinary reason.
-  </p>
-
-  <p>
-    That promise wasn't wrong the day someone wrote it. It assumed the node is
-    always there while an update is running, and once, it was. Concurrency made it
-    false later, quietly, without anyone touching the line. A lot of "impossible"
-    crashes are just an old assumption meeting new timing.
+    <span class="mono">requireNotNull</span> throws if the value is null. Whoever wrote that line was sure the node would be there. Usually it is.
   </p>
 
   <p>
@@ -139,21 +81,28 @@ requireNotNull(node) { "Mapped property node does not exist" }</pre>
     So the order that crashes is this:
   </p>
 
-  <pre>1. an update for the props node is queued
-2. the component closes, so the child node is removed
-3. the queued update runs, looks for the missing node, and throws</pre>
+  <div class="race" data-step="3" data-fix="before">
+      <div class="race__head"><h3 class="race__h">Replay the race</h3><div class="seg" role="group" aria-label="Replay the race"><button type="button" data-run="before" aria-pressed="true">Before fix</button><button type="button" data-run="after" aria-pressed="false">After fix</button></div></div>
+      <svg viewBox="0 0 380 170" role="img" aria-label="A props node linked to two child nodes, opacity and translateX. The translateX node is dropped before the update reaches it.">
+        <line x1="116" y1="85" x2="246" y2="38"/><line class="gone" x1="116" y1="85" x2="246" y2="132"/>
+        <rect x="1" y="60" width="115" height="50"/><text x="58" y="85">props node</text>
+        <rect x="246" y="14" width="130" height="48"/><text x="311" y="38">opacity</text>
+        <g class="gone"><rect x="246" y="108" width="130" height="48"/><text x="311" y="132">translateX</text></g>
+        <circle class="pulse" r="8"/>
+      </svg>
+      <ol><li><span>1</span>An update for the props node is queued</li><li><span>2</span>The screen closes and a child node is dropped</li><li><span>3</span>The update runs and looks for that node</li></ol>
+      <p class="race__out" aria-live="polite">IllegalArgumentException: Mapped property node does not exist. The app crashes.</p>
+    </div>
 
   <p>
     By the time step 3 runs the view is closing anyway. There's nothing worth
-    writing for that property on that frame. The "error" the code was so sure
-    about was just a teardown that hadn't finished yet.
+    writing for that property on that frame.
   </p>
 
-  <h2>The fix is small. That is the point.</h2>
+  <h2>The fix</h2>
 
   <p>
-    Once you see the race, the fix writes itself. Don't assume the node is there.
-    Check, and if it's already gone, skip it:
+    Check for the node, and skip it if it's gone:
   </p>
 
   <div class="diff" aria-label="the fix">
@@ -176,28 +125,20 @@ requireNotNull(node) { "Mapped property node does not exist" }</pre>
     method already skipped work when the view itself was gone
     (<span class="mono">connectedViewTag == -1</span>). So "the thing I'm updating
     is gone, move on" was already how this code behaved. Second, iOS did exactly
-    that. It walks its nodes and quietly skips a missing one. Android was the odd
-    one out, turning an ordinary teardown into a hard crash.
+    that. It walks its nodes and skips a missing one. Android was the odd one out.
   </p>
-
-  <blockquote>
-    A good fix makes the code agree with what the system was already telling you.
-  </blockquote>
 
   <h2>Making the race reproducible</h2>
 
   <p>
-    Reasoning is not proof, and swallowing an error is an easy thing to get wrong.
-    The trouble is that the crash depends on timing. On a device you can only coax
+    The crash depends on timing. On a device you can only coax
     it out: take a screen with a lot of native-driver animations, turn up
     <strong>Animator duration scale</strong> in Android's developer options to
-    widen the window, then navigate in and out until it fires. Good enough for a
-    test plan. Useless as a regression test.
+    widen the window, then navigate in and out until it fires. That was enough for the test plan in my pull request, but you can't run it in CI.
   </p>
 
   <p>
-    In a unit test you can cause the race outright. Drop the mapped node that the
-    props node points at, then run the update:
+    A unit test can cause the race outright, and the commit Meta merged has one. It drops the mapped node, then runs the update:
   </p>
 
   <pre>nativeAnimatedNodesManager.dropAnimatedNode(2)
@@ -207,44 +148,39 @@ val propsNode = nativeAnimatedNodesManager.getNodeById(3) as PropsAnimatedNode
 propsNode.updateView()</pre>
 
   <p>
-    Before the fix, that throws. After it, it returns. The bug went from
-    "sometimes, on some phones" to a test that fails the moment someone puts the
-    <span class="mono">requireNotNull</span> back. That is the difference between a
-    fix and a mute button.
+    Before the fix, that throws. Put the <span class="mono">requireNotNull</span> back and the test fails.
   </p>
 
-  <h2>Shipping it to Meta</h2>
-
+  <h2>Getting it merged</h2>
   <p>
-    I opened the pull request against <span class="mono">react/react-native</span>,
-    linked the issue it closed, and wrote the test plan honestly: the device repro
-    is probabilistic, here is how to widen the window, and here is the test that
-    isn't.
+    I opened the pull request on Sunday, 21 June 2026. <span class="mono">fabriziocucci</span> at Meta
+    imported it within eight hours, <span class="mono">zeyap</span> and <span class="mono">christophpurrer</span>
+    reviewed it, and it was merged on the 23rd. It's in React Native 0.87.
   </p>
-
   <p>
-    Two Meta engineers reviewed it, <span class="mono">zeyap</span> and
-    <span class="mono">christophpurrer</span>. It was imported as
-    <span class="mono">D109253948</span> and tagged into
-    <span class="mono">v0.87.0-rc.0</span>. If you're on React Native 0.87, you
-    already have it.
+    <span class="mono">zeyap</span> also left a comment. Meta was about to switch on a C++ rewrite of
+    the same module, and the rewrite doesn't have this bug. So the code I fixed was already on its way out.
   </p>
+  <p>6 lines added, 1 removed.</p>
 
-  <p>
-    Six changed lines and a regression test, closing an issue that had been open
-    since 2023. The work wasn't in the diff. It was in reading the race right.
-  </p>
-
-  <div class="endcap">
-    Read the <a href="https://github.com/react/react-native/commit/53369ed3216d973b52fd825001a53434137da4a6" target="_blank" rel="noopener">commit</a> or the <a href="https://github.com/react/react-native/pull/57298" target="_blank" rel="noopener">PR</a> →<br/>
-    Find me on <a href="https://github.com/shashank-bhatotia" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="endcap">Read the <a href="https://github.com/react/react-native/commit/53369ed3216d973b52fd825001a53434137da4a6" target="_blank" rel="noopener">commit</a> or the <a href="https://github.com/react/react-native/pull/57298" target="_blank" rel="noopener">pull request</a>. You can <a href="/work.html">see my work</a> or <a href="/#contact">email me</a>.</div>
+</article></div>
+<section class="agent" aria-label="Agent view">
+  <div class="wrap">
+    <div class="agent__bar"><span>GET /posts/teardown-race.md</span><a href="/posts/teardown-race.md">Raw file</a><a href="/llms.txt">llms.txt</a><a href="/profile.json">profile.json</a></div>
+    <pre data-md="/posts/teardown-race.md">Loading the markdown file.</pre>
   </div>
-</article>
-</div>
-
-<footer>
-  <div class="wrap">© 2026 Shashank Bhatotia · Rails + React Native</div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div><a class="brand" href="/">Shashank Bhatotia</a><p>Gurugram, India.<br />You can close this tab. Nothing will crash.</p></div>
+    <nav aria-label="Pages"><h2 class="foot__h">Pages</h2><ul><li><a href="/work.html">Work</a></li><li><a href="/posts/teardown-race.html">The crash post</a></li><li><a href="/resume.html">Resume</a></li></ul></nav>
+    <nav aria-label="Elsewhere"><h2 class="foot__h">Elsewhere</h2><ul><li><a href="https://github.com/shashank-bhatotia" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener" data-goatcounter-click="out-linkedin">LinkedIn</a></li><li><a href="https://peerlist.io/shxshxnk" target="_blank" rel="noopener" data-goatcounter-click="out-peerlist">Peerlist</a></li><li><a class="mailto" href="#contact" data-goatcounter-click="email">Email</a></li></ul></nav>
+    <nav aria-label="For agents"><h2 class="foot__h">For agents</h2><ul><li><a href="/profile.json">profile.json</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+  </div>
 </footer>
+<script src="/site.js"></script>
 <script src="/analytics.js"></script>
 </body>
 </html>

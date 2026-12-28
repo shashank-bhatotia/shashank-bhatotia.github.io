@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Work · Shashank Bhatotia</title>
+<meta name="description" content="Aligned Showings, Lovewick, Neeto mobile apps, and open source fixes in React Native. What I build and how." />
+<link rel="canonical" href="https://shashank-bhatotia.github.io/work.html" />
+<meta property="og:title" content="Work · Shashank Bhatotia" />
+<meta property="og:description" content="Aligned Showings, Lovewick, Neeto mobile apps, and open source fixes in React Native. What I build and how." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://shashank-bhatotia.github.io/work.html" />
+<meta property="og:image" content="https://shashank-bhatotia.github.io/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://shashank-bhatotia.github.io/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="text/markdown" href="/work.md" />
+<script>
+  // Runs before first paint, so a saved theme does not flash.
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__bar">
+    <a class="brand" href="/">Shashank Bhatotia</a>
+    <nav class="nav" aria-label="Primary"><a href="/work.html" aria-current=page>Work</a><a href="/#writing">Writing</a><a href="/shashank-bhatotia-resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-pdf-nav">Resume</a><a href="/#contact">Contact</a></nav>
+    <div class="tools"><div class="seg" role="group" aria-label="View this page as"><button type="button" data-view="human" aria-pressed="true">Human</button><button type="button" data-view="agent" aria-pressed="false">Agent</button></div><button type="button" class="theme" aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap">
+  <h1 class="h-page">6 million home showings, 350,000 couples and one stubborn crash.</h1>
+  <p class="lead">The showings are on Aligned Showings, where I'm the only mobile developer. The couples use Lovewick, where I'm the only developer. The crash was in React Native itself. It stayed open for three years, and then I fixed it.</p>
+</div></div>
+<section class="section" id="experience">
+  <div class="wrap"><div class="split">
+    <div class="split__head"><h2 class="h-2">Where I work</h2><p class="note">BigBinary, remote, since October 2019</p></div>
+    <div>
+      <article class="job" id="aligned"><h3 class="h-3"><a class="link" href="https://www.alignedshowings.net" target="_blank" rel="noopener">Aligned Showings</a></h3><p class="job__meta">Client product for MLS Aligned, June 2025 to now</p><p>Agents use it to book showings, plan a day of driving between houses, and message each other. MLSs in Arizona, Utah, Oregon and Wisconsin offer it to their members, among others. It passed <a class="link" href="https://www.vendoralley.com/2026/07/13/aligned-showings-hits-6-million-showing-milestone/" target="_blank" rel="noopener">6 million approved showings</a> in July 2026, and <a class="link" href="https://www.vendoralley.com/2026/01/26/aligned-showings-sponsor-2/" target="_blank" rel="noopener">2.3 million</a> of those were in 2025. It's a regulated workflow and the rules keep changing, so I spend as much time on the workflow as on the code.</p><ul class="points"><li>I'm the sole mobile developer. I build the iOS and Android app and release it to both stores.</li><li>Agents can now sync showings to their phone calendar, message everyone who saw a listing, run a buyer report, merge duplicate listings and approve a new time. I built those screens, and the daily appointment report, listing history and busy-time graphs.</li><li>I work on the Rails side of the app too: mobile sign-in, deep links, personal stops on a driving route, and the check that asks an old build to update.</li><li>I upgraded the app to React Native 0.77, then built its test suite from 2 test files to more than 500.</li></ul></article>
+      <article class="job" id="lovewick"><h3 class="h-3"><a class="link" href="https://lovewick.com" target="_blank" rel="noopener">Lovewick</a></h3><p class="job__meta">Client product, 2020 and 2025 to now. <a href="https://www.bigbinary.com/clients/case-studies/lovewick" target="_blank" rel="noopener">BigBinary case study</a></p><p>A relationship app for couples, with question cards, date ideas, reminders and shared memories. Lovewick reports 350,000 couples. The iOS app has a 4.8 rating from about 1,900 people. BigBinary has built it since May 2020.</p><ul class="points"><li>I'm the only developer on it: the iOS app, the Android app and the Rails backend. I run the releases on both stores.</li><li>The app flickered at launch and lost your place when you switched tabs. Every state change was rebuilding the whole screen tree. I found the cause and fixed it in one file.</li><li>On the backend I look after subscription renewals for both stores, purchase webhooks and database maintenance. The team's user search was timing out at 15 seconds, and a trigram index in PostgreSQL fixed it.</li><li>I took the app from React Native 0.74 to 0.77, and moved sign-in data into secure storage with a migration that keeps people signed in.</li><li>I was there for the first release too. In 2020 I built account pairing, goals and the question cards.</li></ul><figure class="quote"><blockquote>&ldquo;He knocks out work quickly, without sacrificing detail and quality, and is a true partner in assessing trade offs when it comes to scoping. I've appreciated his partnership on Lovewick so much, and I trust him deeply.&rdquo;</blockquote><figcaption>Ali Maggioncalda, founder of Lovewick, <a class="link" href="https://www.linkedin.com/in/shashank-bhatotia/details/recommendations/" target="_blank" rel="noopener">on LinkedIn</a>, July 2026</figcaption></figure></article>
+      <article class="job" id="neeto"><h3 class="h-3"><a class="link" href="https://www.neeto.com/" target="_blank" rel="noopener">Neeto</a></h3><p class="job__meta">BigBinary's SaaS suite, since 2019</p><p>Neeto is BigBinary's own set of SaaS products. I own React Native apps in it, from the user feedback to the App Store release. I also help maintain the component libraries.</p><ul class="points"><li>NeetoDesk on the web from 2019. The mobile apps for NeetoCal, NeetoDesk and NeetoChat from 2024.</li><li>Specs, code, code review, and the App Store and Play Store builds.</li><li>neeto-ui on web, which is open source, and neeto-ui-rn on mobile. Six shipped iOS apps use neeto-ui-rn.</li></ul></article>
+      <article class="job" id="earlier"><h3 class="h-3">Earlier clients</h3><p class="job__meta">2021 to 2024</p><p>Between 2021 and 2024 I moved between client products and the Neeto apps. Two of the clients:</p><ul class="points"><li><a class="link" href="https://www.ycombinator.com/companies/riya-collective" target="_blank" rel="noopener">Riya Collective</a>, a sustainable fashion startup from the Winter 2020 batch at Y Combinator. It is inactive now.</li><li><a class="link" href="https://play.google.com/store/apps/details?id=com.trtle" target="_blank" rel="noopener">Trtle</a> (Turtle Method), a UK app where women track food, training, sleep and their cycle. It is still running, with a 4.6 rating on the App Store.</li></ul></article>
+    </div>
+  </div></div>
+</section>
+<section class="section" id="open-source">
+  <div class="wrap"><div class="split">
+    <div class="split__head"><h2 class="h-2">Open source fixes</h2></div>
+    <div>
+      <article class="job" id="react-native"><h3 class="h-3">React Native: skip a dropped node instead of crashing</h3><p class="job__meta">react/react-native #57298, shipped in 0.87</p><p>An animation could crash the app on Android while a screen was closing. A node could be removed while an update for it was still queued. On the next frame the code looked for that node and threw. My fix skips the node if it's gone. The same method already did this when the view was missing, and iOS had handled it that way for years.</p>
+        <div class="diff" aria-label="simplified diff of the fix">
+<div class="hunk">@@ PropsAnimatedNode.updateView() @@</div>
+<div class="ctx">  for ((key, value) in propNodeMapping) {</div>
+<div class="ctx">    val node = nativeAnimatedNodesManager.getNodeById(value)</div>
+<div class="del">-   requireNotNull(node) { "Mapped property node does not exist" }</div>
+<div class="add">+   // The mapped node can be dropped mid-teardown (e.g. component unmounts during</div>
+<div class="add">+   // navigation) while this prop update is still in flight. Skip it instead of</div>
+<div class="add">+   // throwing, mirroring the connectedViewTag == -1 guard.</div>
+<div class="add">+   if (node == null) {</div>
+<div class="add">+     continue</div>
+<div class="add">+   }</div>
+<div class="ctx">    // ...apply the animated prop value</div>
+<div class="ctx">  }</div>
+        </div>
+        <ul class="points"><li>Closes issue <a class="link" href="https://github.com/react/react-native/issues/37267" target="_blank" rel="noopener">#37267</a>, which was opened in May 2023 and has 146 comments.</li><li>Opened 21 June 2026, merged 23 June. The merged commit includes a regression test.</li></ul>
+        <div class="actions"><a class="btn btn--main" href="/posts/teardown-race.html">Read the story</a><a class="btn" href="https://github.com/react/react-native/commit/53369ed3216d973b52fd825001a53434137da4a6" target="_blank" rel="noopener" data-goatcounter-click="out-rn-commit">See the commit</a></div></article>
+      <article class="job" id="app-auth"><h3 class="h-3">react-native-app-auth: a null that reads as truthy</h3><p class="job__meta">FormidableLabs/react-native-app-auth #1125, open</p><p>A broken iOS SSO login traced back to a JavaScript <code>state: null</code> arriving in Objective-C as <code>NSNull</code>, where it reads as truthy. The library then sent a state the identity provider never expected. <a class="link" href="https://github.com/FormidableLabs/react-native-app-auth/pull/1125" target="_blank" rel="noopener">PR #1125</a> is open.</p></article>
+    </div>
+  </div></div>
+</section>
+<section class="section contact" id="contact">
+  <div class="wrap"><div class="split">
+    <div class="split__head"><h2 class="h-2">Email me</h2></div>
+    <div>
+      <p class="lead">Got a question about Rails, React Native or the crash? Write to me.</p>
+      <div class="actions">
+        <a class="btn btn--main mailto" data-show href="#contact" data-goatcounter-click="email">Email</a>
+        <button type="button" class="btn copy-mail">Copy</button>
+        <a class="btn" href="/shashank-bhatotia-resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-pdf-footer">Resume (PDF)</a>
+        <a class="link" href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener" data-goatcounter-click="out-linkedin">LinkedIn</a>
+        <noscript>My email is on my GitHub profile.</noscript>
+      </div>
+    </div>
+  </div></div>
+</section>
+<section class="agent" aria-label="Agent view">
+  <div class="wrap">
+    <div class="agent__bar"><span>GET /work.md</span><a href="/work.md">Raw file</a><a href="/llms.txt">llms.txt</a><a href="/profile.json">profile.json</a></div>
+    <pre data-md="/work.md">Loading the markdown file.</pre>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div><a class="brand" href="/">Shashank Bhatotia</a><p>Gurugram, India.<br />You can close this tab. Nothing will crash.</p></div>
+    <nav aria-label="Pages"><h2 class="foot__h">Pages</h2><ul><li><a href="/work.html">Work</a></li><li><a href="/posts/teardown-race.html">The crash post</a></li><li><a href="/resume.html">Resume</a></li></ul></nav>
+    <nav aria-label="Elsewhere"><h2 class="foot__h">Elsewhere</h2><ul><li><a href="https://github.com/shashank-bhatotia" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/shashank-bhatotia" target="_blank" rel="noopener" data-goatcounter-click="out-linkedin">LinkedIn</a></li><li><a href="https://peerlist.io/shxshxnk" target="_blank" rel="noopener" data-goatcounter-click="out-peerlist">Peerlist</a></li><li><a class="mailto" href="#contact" data-goatcounter-click="email">Email</a></li></ul></nav>
+    <nav aria-label="For agents"><h2 class="foot__h">For agents</h2><ul><li><a href="/profile.json">profile.json</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<script src="/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "name": "Shashank Bhatotia",
+  "role": "Full-stack product engineer",
+  "employer": "BigBinary",
+  "since": "2019-10",
+  "location": "Gurugram, India",
+  "timezone": "UTC+05:30",
+  "remote": true,
+  "skills": {
+    "Languages": [
+      "Ruby",
+      "JavaScript"
+    ],
+    "Backend": [
+      "Rails",
+      "PostgreSQL",
+      "PostGIS",
+      "Sidekiq",
+      "Redis",
+      "OpenSearch",
+      "REST APIs",
+      "OAuth2",
+      "AWS S3"
+    ],
+    "Mobile": [
+      "React Native",
+      "iOS",
+      "Android",
+      "Redux",
+      "React Navigation",
+      "Mapbox",
+      "Jest",
+      "in-app purchases",
+      "push (FCM / APNS)"
+    ],
+    "Integrations": [
+      "RETS (MLS data)",
+      "Twilio",
+      "PubNub"
+    ]
+  },
+  "work": [
+    {
+      "name": "Aligned Showings",
+      "url": "https://www.alignedshowings.net",
+      "summary": "Showing scheduler for US real-estate agents. 150,000 subscribers. 6 million approved showings as of July 2026. Only mobile developer",
+      "since": "2025-06"
+    },
+    {
+      "name": "Lovewick",
+      "url": "https://lovewick.com",
+      "summary": "Relationship app for couples. 350,000 couples (reported by Lovewick). Only developer: iOS, Android and Rails backend",
+      "since": "2020-08"
+    },
+    {
+      "name": "Neeto",
+      "url": "https://www.neeto.com",
+      "summary": "React Native apps and component libraries in BigBinary's SaaS suite",
+      "since": "2019"
+    },
+    {
+      "name": "Riya Collective",
+      "summary": "Sustainable fashion startup, Y Combinator W20. Client work between 2021 and 2024"
+    },
+    {
+      "name": "Trtle (Turtle Method)",
+      "summary": "UK women's health and nutrition app. Client work between 2021 and 2024"
+    }
+  ],
+  "open_source": [
+    {
+      "project": "react-native",
+      "pr": "https://github.com/react/react-native/pull/57298",
+      "status": "Shipped in 0.87"
+    },
+    {
+      "project": "react-native-app-auth",
+      "pr": "https://github.com/FormidableLabs/react-native-app-auth/pull/1125",
+      "status": "Open"
+    }
+  ],
+  "links": {
+    "website": "https://shashank-bhatotia.github.io",
+    "github": "https://github.com/shashank-bhatotia",
+    "linkedin": "https://www.linkedin.com/in/shashank-bhatotia",
+    "resume": "https://shashank-bhatotia.github.io/shashank-bhatotia-resume.pdf"
+  }
+}
