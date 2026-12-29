@@ -8,23 +8,23 @@ Full-stack product engineer at BigBinary, October 2019 to now, remote.
 
 Client product for MLS Aligned. https://www.alignedshowings.net
 
-Agents use it to book showings, plan a day of driving between houses, and message each other. MLSs in Arizona, Utah, Oregon and Wisconsin offer it to their members, among others. It passed [6 million approved showings](https://www.vendoralley.com/2026/07/13/aligned-showings-hits-6-million-showing-milestone/) in July 2026, and [2.3 million](https://www.vendoralley.com/2026/01/26/aligned-showings-sponsor-2/) of those were in 2025. It's a regulated workflow and the rules keep changing, so I spend as much time on the workflow as on the code.
+A US home-showing platform. It passed [6 million approved showings](https://www.vendoralley.com/2026/07/13/aligned-showings-hits-6-million-showing-milestone/) in July 2026, and [2.3 million](https://www.vendoralley.com/2026/01/26/aligned-showings-sponsor-2/) of those were in 2025. Agents use it to book showings, plan a day of driving between houses, and message each other. MLSs in Arizona, Utah, Oregon and Wisconsin offer it to their members, among others. It's a regulated workflow and the rules keep changing, so I spend as much time on the workflow as on the code.
 
-- I'm the sole mobile developer. I build the iOS and Android app and release it to both stores.
+- I lead mobile. I own the iOS and Android app, from the first design question to the store release.
 - Agents can now sync showings to their phone calendar, message everyone who saw a listing, run a buyer report, merge duplicate listings and approve a new time. I built those screens, and the daily appointment report, listing history and busy-time graphs.
-- I work on the Rails side of the app too: mobile sign-in, deep links, personal stops on a driving route, and the check that asks an old build to update.
-- I upgraded the app to React Native 0.77, then built its test suite from 2 test files to more than 500.
+- I also build the Rails APIs behind the app, for features such as deep links and personal stops on a driving route. I review the backend team's pull requests too.
+- I upgraded React Native and built the app's automated test suite.
 
 ### Lovewick
 
 Client product, 2020 and 2025 to now. https://lovewick.com
 
-A relationship app for couples, with question cards, date ideas, reminders and shared memories. Lovewick reports 350,000 couples. The iOS app has a 4.8 rating from about 1,900 people. BigBinary has built it since May 2020.
+An app that reports 350,000 couples and has a 4.8 iOS rating from about 1,900 people. It gives couples question cards, date ideas, reminders and shared memories. BigBinary has built it since May 2020.
 
-- I'm the only developer on it: the iOS app, the Android app and the Rails backend. I run the releases on both stores.
-- The app flickered at launch and lost your place when you switched tabs. Every state change was rebuilding the whole screen tree. I found the cause and fixed it in one file.
-- On the backend I look after subscription renewals for both stores, purchase webhooks and database maintenance. The team's user search was timing out at 15 seconds, and a trigram index in PostgreSQL fixed it.
-- I took the app from React Native 0.74 to 0.77, and moved sign-in data into secure storage with a migration that keeps people signed in.
+- I own the whole stack as its sole developer: the iOS and Android apps, the Rails backend and the admin dashboard. That includes releases, hosting, crash reports, analytics and push notifications.
+- I made launch and navigation smoother by changing how the app renders its screens.
+- On the backend I look after subscriptions and day-to-day operations. I also made internal search faster with PostgreSQL indexing.
+- I keep the app current with React Native and with what both stores require.
 - I was there for the first release too. In 2020 I built account pairing, goals and the question cards.
 
 > "He knocks out work quickly, without sacrificing detail and quality, and is a true partner in assessing trade offs when it comes to scoping. I've appreciated his partnership on Lovewick so much, and I trust him deeply."
@@ -47,8 +47,8 @@ Neeto is BigBinary's own set of SaaS products. I own React Native apps in it, fr
 
 Between 2021 and 2024 I moved between client products and the Neeto apps. Two of the clients:
 
-- [Riya Collective](https://www.ycombinator.com/companies/riya-collective), a sustainable fashion startup from the Winter 2020 batch at Y Combinator. It is inactive now.
-- [Trtle](https://play.google.com/store/apps/details?id=com.trtle) (Turtle Method), a UK app where women track food, training, sleep and their cycle. It is still running, with a 4.6 rating on the App Store.
+- A UK women's health app that I owned end to end ([Trtle](https://play.google.com/store/apps/details?id=com.trtle), also called Turtle Method): backend, mobile apps, dashboards and releases. Women use it to track food, training, sleep and their cycle. It is still running, with a 4.6 rating on the App Store.
+- A Y Combinator-backed fashion startup ([Riya Collective](https://www.ycombinator.com/companies/riya-collective), W20). It is inactive now.
 
 ## Open source
 

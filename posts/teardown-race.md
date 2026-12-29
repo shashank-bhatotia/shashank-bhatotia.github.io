@@ -76,7 +76,7 @@ Before the fix, that throws. Put the `requireNotNull` back and the test fails.
 
 I opened the pull request on Sunday, 21 June 2026. `fabriziocucci` at Meta imported it within eight hours, `zeyap` and `christophpurrer` reviewed it, and it was merged on the 23rd. It's in React Native 0.87.
 
-`zeyap` also left a comment. Meta was about to switch on a C++ rewrite of the same module, and the rewrite doesn't have this bug. So the code I fixed was already on its way out.
+`zeyap` also left a comment. Meta was planning to switch on a C++ rewrite of the same module, and the rewrite doesn't have this bug. Meta merged the fix anyway. The rewrite stayed off by default in 0.87 and 0.88, so apps on those versions run the fixed code.
 
 6 lines added, 1 removed.
 

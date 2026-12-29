@@ -11,6 +11,9 @@
       "Ruby",
       "JavaScript"
     ],
+    "Web": [
+      "React"
+    ],
     "Backend": [
       "Rails",
       "PostgreSQL",
@@ -35,21 +38,29 @@
     ],
     "Integrations": [
       "RETS (MLS data)",
-      "Twilio",
-      "PubNub"
+      "SMS",
+      "real-time messaging"
+    ],
+    "Operations": [
+      "Heroku",
+      "Firebase",
+      "Crashlytics",
+      "Sentry",
+      "Bugsnag",
+      "Amplitude"
     ]
   },
   "work": [
     {
       "name": "Aligned Showings",
       "url": "https://www.alignedshowings.net",
-      "summary": "Showing scheduler for US real-estate agents. 150,000 subscribers. 6 million approved showings as of July 2026. Only mobile developer",
+      "summary": "Showing scheduler for US real-estate agents. 150,000 subscribers. 6 million approved showings as of July 2026. Leads mobile, builds Rails APIs and reviews backend pull requests",
       "since": "2025-06"
     },
     {
       "name": "Lovewick",
       "url": "https://lovewick.com",
-      "summary": "Relationship app for couples. 350,000 couples (reported by Lovewick). Only developer: iOS, Android and Rails backend",
+      "summary": "Relationship app for couples. 350,000 couples (reported by Lovewick). Owns the whole stack: iOS, Android, Rails backend and operations",
       "since": "2020-08"
     },
     {
@@ -60,11 +71,11 @@
     },
     {
       "name": "Riya Collective",
-      "summary": "Sustainable fashion startup, Y Combinator W20. Client work between 2021 and 2024"
+      "summary": "Y Combinator-backed fashion startup (W20). Client work between 2021 and 2024"
     },
     {
       "name": "Trtle (Turtle Method)",
-      "summary": "UK women's health and nutrition app. Client work between 2021 and 2024"
+      "summary": "UK women's health and nutrition app. Owned the whole app: backend, mobile, dashboards and releases. Client work between 2021 and 2024"
     }
   ],
   "open_source": [

@@ -1,6 +1,6 @@
 # Shashank Bhatotia
 
-> Full-stack product engineer, Rails and React Native. I work on Aligned Showings (6 million showings approved) and Lovewick. My React Native fix shipped in 0.87.
+> I scope, build, ship and run Rails and React Native products. Aligned Showings (6 million showings approved), Lovewick, and a three-year-old crash fixed in React Native.
 
 - [Home](https://shashank-bhatotia.github.io/index.md): summary, fact sheet and stack
 - [Work](https://shashank-bhatotia.github.io/work.md): roles, products and open source fixes
